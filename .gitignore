@@ -1,0 +1,43 @@
+# .NET / C# build outputs
+bin/
+obj/
+tests/**/bin/
+tests/**/obj/
+*.nupkg
+*.snupkg
+
+# Native C++ build outputs
+native/bin/
+native/obj/
+
+# Local release archives
+dist/
+
+# Official vendor signed GPU runtime binaries
+# (Excluded from source control — see native/sdk/README.md for where to obtain them.
+# MIT-licensed C/C++ SDK headers under native/sdk/**/include/ remain tracked.)
+native/sdk/ffx/bin/
+native/sdk/streamline/bin/
+
+# Raw audit evidence bundles & local benchmark captures
+Docs/Audits/**/*.zip
+rtx-pacing-*/
+
+# Runtime logs, crash dumps & temporary hot-swap files
+*.log
+*.dmp
+*.mdmp
+*.tmp
+*.bak
+*.ut-old-*
+UpscalerTunerFG.ini
+
+# IDE & OS metadata
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+Thumbs.db
+Desktop.ini
+.DS_Store

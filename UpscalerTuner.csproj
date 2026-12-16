@@ -1,0 +1,78 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>UpscalerTuner</AssemblyName>
+    <RootNamespace>UpscalerTuner</RootNamespace>
+    <Version>2.4.17</Version>
+    <Product>Upscaler Tuner + Frame Generation (FSR 3.1/4 FG &amp; DLSS-G)</Product>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- 将 0Harmony.dll 一并复制到输出目录，随 mod 部署 -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <!-- 优先使用官方环境变量，其次回退到本机 Steam 安装目录，也支持 -p:CS2Path=... 覆盖 -->
+    <CS2Path Condition="'$(CS2Path)' == '' and '$(CSII_INSTALLATIONPATH)' != ''">$(CSII_INSTALLATIONPATH)</CS2Path>
+    <CS2Path Condition="'$(CS2Path)' == ''">D:\SteamLibrary\steamapps\common\Cities Skylines II</CS2Path>
+    <CS2Managed Condition="'$(CS2Managed)' == '' and '$(CSII_MANAGEDPATH)' != ''">$(CSII_MANAGEDPATH)</CS2Managed>
+    <CS2Managed Condition="'$(CS2Managed)' == ''">$(CS2Path)\Cities2_Data\Managed</CS2Managed>
+    <CS2UserData Condition="'$(CS2UserData)' == '' and '$(CSII_USERDATAPATH)' != ''">$(CSII_USERDATAPATH)</CS2UserData>
+    <CS2UserData Condition="'$(CS2UserData)' == ''">$(USERPROFILE)\AppData\LocalLow\Colossal Order\Cities Skylines II</CS2UserData>
+    <DeployDir>$(CS2UserData)\Mods\$(AssemblyName)</DeployDir>
+    <DeployToGame Condition="'$(DeployToGame)' == ''">true</DeployToGame>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Game"><HintPath>$(CS2Managed)\Game.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Colossal.Core"><HintPath>$(CS2Managed)\Colossal.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Colossal.Logging"><HintPath>$(CS2Managed)\Colossal.Logging.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Colossal.IO.AssetDatabase"><HintPath>$(CS2Managed)\Colossal.IO.AssetDatabase.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Colossal.PSI.Common"><HintPath>$(CS2Managed)\Colossal.PSI.Common.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Colossal.Localization"><HintPath>$(CS2Managed)\Colossal.Localization.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Colossal.UI"><HintPath>$(CS2Managed)\Colossal.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(CS2Managed)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Entities"><HintPath>$(CS2Managed)\Unity.Entities.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.RenderPipelines.Core.Runtime"><HintPath>$(CS2Managed)\Unity.RenderPipelines.Core.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.RenderPipelines.HighDefinition.Runtime"><HintPath>$(CS2Managed)\Unity.RenderPipelines.HighDefinition.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TND.Upscaling.Framework.Runtime.Core"><HintPath>$(CS2Managed)\TND.Upscaling.Framework.Runtime.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TND.Upscaling.Framework.Runtime.HDRP"><HintPath>$(CS2Managed)\TND.Upscaling.Framework.Runtime.HDRP.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TND.Upscaling.DLSS4"><HintPath>$(CS2Managed)\TND.Upscaling.DLSS4.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TND.Upscaling.FSR4"><HintPath>$(CS2Managed)\TND.Upscaling.FSR4.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="tests\**" />
+    <Compile Remove="native\**" />
+    <None Remove="tests\**" />
+    <None Remove="native\**" />
+  </ItemGroup>
+
+  <Target Name="DeployToGameFolder" AfterTargets="Build" Condition="'$(DeployToGame)' == 'true'">
+    <MakeDir Directories="$(DeployDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(DeployDir)" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(DeployDir)" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+    <Copy SourceFiles="$(TargetDir)0Harmony.dll" DestinationFolder="$(DeployDir)" />
+    <!-- 随 Mod 部署原生插帧载荷（使用 .payload 扩展名，避免游戏把它当作托管程序集加载） -->
+    <MakeDir Directories="$(DeployDir)\FGPayload" Condition="Exists('native\bin\dxgi.dll')" />
+    <Copy SourceFiles="native\bin\dxgi.dll" DestinationFiles="$(DeployDir)\FGPayload\dxgi.dll.payload" Condition="Exists('native\bin\dxgi.dll')" />
+    <Copy SourceFiles="native\bin\UpscalerTuner_FG\UpscalerTunerFG.dll" DestinationFiles="$(DeployDir)\FGPayload\UpscalerTunerFG.dll.payload" Condition="Exists('native\bin\UpscalerTuner_FG\UpscalerTunerFG.dll')" />
+    <Copy SourceFiles="native\bin\UpscalerTuner_FG\amd_fidelityfx_loader_dx12.dll" DestinationFiles="$(DeployDir)\FGPayload\amd_fidelityfx_loader_dx12.dll.payload" Condition="Exists('native\bin\UpscalerTuner_FG\amd_fidelityfx_loader_dx12.dll')" />
+    <Copy SourceFiles="native\bin\UpscalerTuner_FG\amd_fidelityfx_framegeneration_dx12.dll" DestinationFiles="$(DeployDir)\FGPayload\amd_fidelityfx_framegeneration_dx12.dll.payload" Condition="Exists('native\bin\UpscalerTuner_FG\amd_fidelityfx_framegeneration_dx12.dll')" />
+    <Copy SourceFiles="native\bin\UpscalerTuner_FG\sl.interposer.dll" DestinationFiles="$(DeployDir)\FGPayload\sl.interposer.dll.payload" Condition="Exists('native\bin\UpscalerTuner_FG\sl.interposer.dll')" />
+    <Copy SourceFiles="native\bin\UpscalerTuner_FG\sl.common.dll" DestinationFiles="$(DeployDir)\FGPayload\sl.common.dll.payload" Condition="Exists('native\bin\UpscalerTuner_FG\sl.common.dll')" />
+    <Copy SourceFiles="native\bin\UpscalerTuner_FG\sl.dlss_g.dll" DestinationFiles="$(DeployDir)\FGPayload\sl.dlss_g.dll.payload" Condition="Exists('native\bin\UpscalerTuner_FG\sl.dlss_g.dll')" />
+    <Copy SourceFiles="native\bin\UpscalerTuner_FG\sl.reflex.dll" DestinationFiles="$(DeployDir)\FGPayload\sl.reflex.dll.payload" Condition="Exists('native\bin\UpscalerTuner_FG\sl.reflex.dll')" />
+    <Copy SourceFiles="native\bin\UpscalerTuner_FG\sl.pcl.dll" DestinationFiles="$(DeployDir)\FGPayload\sl.pcl.dll.payload" Condition="Exists('native\bin\UpscalerTuner_FG\sl.pcl.dll')" />
+    <Copy SourceFiles="native\bin\UpscalerTuner_FG\nvngx_dlssg.dll" DestinationFiles="$(DeployDir)\FGPayload\nvngx_dlssg.dll.payload" Condition="Exists('native\bin\UpscalerTuner_FG\nvngx_dlssg.dll')" />
+    <Message Importance="high" Text="Deployed $(AssemblyName) to $(DeployDir)" />
+  </Target>
+
+</Project>

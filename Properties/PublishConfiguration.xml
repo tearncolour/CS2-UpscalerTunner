@@ -1,0 +1,79 @@
+<Publish>
+  <!--首次发布后自动/手动把平台分配的 ModId 填到这里，后续将自动切换为 NewVersion / Update-->
+  <ModId Value="170832" />
+  <DisplayName Value="Upscaler Tuner [Beta]" />
+  <ShortDescription Value="[Beta] Fixes DLSS 4.5 &amp; FSR 4 HDRP upscaling bugs + optional FSR/DLSS Frame Generation (Native EN/ZH). / [Beta] 修复 DLSS 4.5 与 FSR 4 超分抖动与拖影，支持可选真插帧（原生中英文）。" />
+  <LongDescription>
+**⚠ BETA NOTICE &amp; USAGE RISKS (PLEASE READ BEFORE USING)**
+- **Beta Software**: This mod is currently in **Beta** and under active testing. Stability, performance, and visual results may vary across GPU models, driver versions, display modes, and heavily modded setups.
+- **Native DXGI Frame Generation Bridge (Optional)**: Clicking **Install FG bridge &amp; restart** deploys `dxgi.dll` and the `UpscalerTuner_FG` folder into the game root directory (with SHA-256 verification and third-party `dxgi.dll` conflict protection). It may conflict with other DXGI injectors/overlays (such as ReShade, Special K, or third-party capture hooks) or cause instability on outdated GPU drivers. You can remove it anytime via **Uninstall FG bridge &amp; restart** (or by deleting `dxgi.dll` and `UpscalerTuner_FG` from the game root), or enable **Upscaler-Only Mode** to run pure Super-Resolution fixes with zero native hooks.
+- **Optional DLSS Root DLL Sync**: The one-click **Fix nvngx_dlss.dll conflict** feature backs up the game root's `nvngx_dlss.dll` to `.bak` before replacing it and can be restored anytime (or via Steam file verification).
+- **Save Safety**: This mod does **not** modify save files, but as with any Beta mod, please back up important saves before testing.
+- **Native Language Support**: Built-in **English &amp; Chinese (Simplified / Traditional)** UI following the game language directly — no external localization mod required.
+
+---
+
+**⚠ Beta 测试阶段使用风险告知（使用前请仔细阅读）**
+- **测试版说明**：本 Mod 当前处于 **Beta 测试阶段**，不同显卡型号、驱动版本、显示模式及重度 Mod 环境下仍可能存在偶发画面异常、显存占用偏高、切屏兼容问题或闪退风险，请根据自身环境谨慎启用。
+- **可选原生插帧桥接组件风险**：在设置页点击 **「安装插帧组件并重启」** 会向游戏根目录部署 `dxgi.dll` 与 `UpscalerTuner_FG` 目录（内置 SHA-256 校验与第三方 `dxgi.dll` 冲突保护）。该桥接层可能与 ReShade、Special K 或部分第三方画面覆盖/录屏挂钩冲突，老旧显卡驱动下也可能引发不稳定。你可随时通过菜单 **「卸载插帧组件并重启」**（或手动删除游戏根目录的 `dxgi.dll` 与 `UpscalerTuner_FG`）完全恢复原状；如仅需超分画质修复，可直接勾选 **「仅使用超分模式」**（零原生桥接开销）。
+- **可选 DLSS 双 DLL 冲突修复说明**：点击「修复双份 nvngx_dlss.dll 冲突并重启」会自动将原文件备份为 `nvngx_dlss.dll.bak`，随时可在维护页一键还原，或通过 Steam 验证游戏文件完整性恢复。
+- **存档安全**：本 Mod **不向存档写入任何数据**，但使用任何 Beta 阶段 Mod 前仍建议先备份重要存档。
+- **原生中英文语言支持**：内置完整 **简体中文 / 繁体中文 / 英文** 原生界面词条，随游戏语言自动切换，**无需依赖任何第三方本地化 Mod**。
+
+---
+
+**Upscaler Tuner [Beta]** fixes core Unity HDRP + TND Upscaling integration defects in Cities: Skylines II for **NVIDIA DLSS 4.5**, **AMD FSR 4 / FSR 3.1**, and **Intel XeSS**, and provides engine-level **Frame Generation** hooks (HDRP buffer capture + Coherent UI separation) for the optional native DXGI bridge.
+
+- **Upscaler-Only Mode (Zero Overhead)**: One-click toggle at the top of the settings page that immediately unloads the HDRP Frame Generation capture pass, frees capture VRAM, bypasses the UI blit hook, and sets `ProxyEnabled=0` in `UpscalerTunerFG.ini` (next launch bypasses the DXGI bridge completely) while keeping all Super-Resolution fixes running at full speed.
+- **Super-Resolution Fixes (Works Directly from Paradox Mods)**
+- **HDRP Halton Jitter Fix**: Replaces Unity HDRP's fixed 8-phase `[-0.25, +0.25]` TAA jitter with full-pixel `[-0.5, +0.5]` Halton(2,3) sequences scaled to the active render ratio (`8 / 12 / 18 / 24 / 32 / 72` phases), eliminating sub-pixel shimmer on roads, power lines, catenaries, and dense high-rise facades.
+- **FSR 4 Duplicate Copy Fix**: Patches `FSR4UnityPlugin.ExecuteFeature` to stop the redundant `BiasColorMask` copy overwriting the valid `ReactiveMask` slot every frame.
+- **AutoReactive Stale Texture Leak Fix**: Clears stale `ReactiveMask` references when auto-reactive mask generation is off, preventing persistent ghosting on moving vehicles and clouds.
+- **DLSS 4.5 Quality Mapping, Preset Hot-Reload &amp; One-Click Dual-DLL Conflict Fix**: Fixes `NativeAA (100%)` and `UltraQuality (83.3%)` quality-mode mapping (no longer clamped to 66.7%), allows switching DLSS Render Presets (`Default / J / K / L / M / A–E`) live in-game without restarting, and provides an in-game one-click **Fix nvngx_dlss.dll conflict &amp; restart** button (with automatic `.bak` backup &amp; restore) to fix CS2's legacy root `nvngx_dlss.dll (3.1.11.0)` shadowing DLSS 4.5 (`310.9.16.0`) without any external tools.
+- **Render Scale, Sharpening &amp; Mip Bias**: Unlock NativeAA (DLAA / FSR Native AA) or custom render scale (`50%–100%`), adjust CAS sharpening (`0–1`), override negative texture Mip Bias (auto formula `log2(renderScale) - 1` or manual), and automatically reset temporal history on large camera cuts.
+
+**Frame Generation Integration (Bundled All-in-One Payload + v2.3 Quality &amp; Pacing Engine)**
+- This Paradox Mods package bundles **both** the managed HDRP capture / Coherent UI separation hooks **and** the complete native D3D11-on-12 DXGI bridge payload (`FGPayload\*.payload`: `dxgi.dll`, `UpscalerTunerFG.dll`, official AMD FidelityFX SDK v2.4.0 &amp; NVIDIA Streamline SDK v2.14.16 runtimes).
+- Open **Options → Upscaler &amp; FrameGen Tuner → Frame Generation** and click **Install FG bridge &amp; restart** to automatically deploy to the game root (with SHA-256 verification and third-party `dxgi.dll` conflict protection) and relaunch the game. You can also **Update &amp; restart** or **Uninstall &amp; restart** anytime right from the menu.
+- **v2.3 Quality &amp; Smoothness Upgrades**: CS2 Anti-Stall AMD FFX frame-pacing preset (hybrid sleep + fence wait frees an entire CPU core for city simulation), overlapped D3D11/D3D12 cross-API pipeline (eliminates serial present bubble), true main-thread frame-start NVIDIA Reflex/PCL + RTX 50 Dynamic VRR MFG &amp; fullscreen menu detection, Coherent UI premultiplied alpha + zero duplicate UI copy, automatic `(RefreshHz - 3) / mult` VRR base-FPS guardrail, exact IEC 61966-2-1 8-bit sRGB quantization for noise-free `HudlessDiff`, and automatic history reset on InfoView / underground / game-mode / FOV switches.
+- If you do not install the native bridge (or toggle **Upscaler-Only Mode** ON), all Super-Resolution fixes run normally with zero overhead.
+
+**Good to Know**
+- Does not modify save files; safe to enable or remove at any time.
+- Interface supports English and Simplified Chinese, following the game language.
+- Settings are stored in `ModsSettings/UpscalerTuner/UpscalerTuner.coc`.
+
+— MeroT
+
+---
+
+**Upscaler Tuner** 针对《城市：天际线 II》中 Unity HDRP 与 TND Upscaling 框架的底层集成缺陷，为 **NVIDIA DLSS 4.5**、**AMD FSR 4 / FSR 3.1** 与 **Intel XeSS** 提供全方位画质与稳定性修复，并内置引擎级 **帧生成（插帧）** 渲染捕获与 UI 分离模块。
+
+- **仅使用超分模式（零额外开销）**：位于设置页顶部的总开关，开启后立即卸载 HDRP 插帧捕获 Pass、释放插帧共享显存并跳过 UI 挂钩，同时自动写入 `ProxyEnabled=0`（下次启动完全直通原版 DX11，零桥接开销），仅保留全部超分画质修复。
+- **超分管线修复（订阅 Paradox Mods 即直接生效）**
+- **HDRP Halton 抖动修复**：将 Unity HDRP 固定 8 相位、`[-0.25, +0.25]` 半像素幅度的 TAA 抖动替换为按超分倍率动态匹配的满像素 `[-0.5, +0.5]` Halton(2,3) 序列（`8 / 12 / 18 / 24 / 32 / 72` 相位），显著改善道路标线、架空线、高楼玻璃幕墙与细密栅栏的闪烁与锯齿。
+- **FSR 4 重复拷贝修复**：修正 `FSR4UnityPlugin.ExecuteFeature` 中 `BiasColorMask` 每帧重复拷贝覆盖 `ReactiveMask` 槽位的问题，恢复正确的响应遮罩输入。
+- **AutoReactive 过期纹理泄漏修复**：关闭自动响应遮罩后自动清空残余 `ReactiveMask` 引用，消除车流与云层的历史拖影。
+- **DLSS 4.5 档位映射、预设热切换与双 DLL 冲突游戏内一键修复**：修复 `NativeAA (100%)` 与 `UltraQuality (83.3%)` 被误映射为 `66.7%` 的问题，支持游戏内实时热切换 DLSS 渲染预设（`Default / J / K / L / M / A–E`），并内置 **「修复双份 nvngx_dlss.dll 冲突并重启」** 一键按钮（自动备份旧版 `.bak`、运行中 DLL 热替换并支持随时还原），Paradox Mods 订阅玩家无需任何外部脚本即可解决游戏根目录旧版 `3.1.11.0` 遮蔽 DLSS 4.5 的问题。
+- **自定义缩放、锐化与 Mip Bias**：支持开启原生抗锯齿（DLAA / FSR Native AA）或自定义渲染比例（`50%–100%`）、精细锐化（`0–1`）、自动/手动纹理 Mip Bias 补偿以及大角度切镜自动重置时序历史。
+
+**引擎级帧生成集成（随包内置完整运行时 + v2.3 画质与帧节奏引擎）**
+- 本 Paradox Mods 完整包已直接内置 **HDRP `AfterPostProcess` 场景捕获**、**Coherent UI Blit 分离挂钩** 以及全部 10 个原生 D3D11-on-12 DXGI 桥接运行时载荷（`FGPayload\*.payload`，含 `dxgi.dll`、`UpscalerTunerFG.dll`、AMD FidelityFX SDK v2.4.0 与 NVIDIA Streamline SDK v2.14.16 官方库）。
+- 订阅启动游戏后，前往 **选项 → 超分与插帧调优 → 帧生成 / 插帧**，点击 **「安装插帧组件并重启」** 即可自动完成校验部署（支持 SHA-256 清单与第三方 `dxgi.dll` 冲突保护）并自动重启生效；后续版本更新或卸载也均可直接在菜单一键热替换并重启。
+- **v2.3 插帧质量与流畅度全面升级**：AMD FFX「CS2 抗卡顿」混合休眠帧节奏（释放被原版自旋锁占满的 CPU 核心并防市区→郊区锁低帧）、D3D11/D3D12 跨 API 提前释放并行、NVIDIA Reflex/PCL 主线程帧首前置 + RTX 50 动态 VRR 多帧生成与菜单检测、Coherent UI 预乘 Alpha 无黑边与零重复拷贝、自动 `(刷新率-3)/倍率` VRR 基础帧率护栏、IEC 61966-2-1 8-bit 精确 sRGB 量化，以及信息视图/地下模式/FOV 瞬切自动重置历史。
+- 不安装原生组件或开启 **「仅使用超分模式」** 时，全部超分修复与画质调优独立运行，零额外开销。
+
+**说明**
+- 不修改存档数据，可随时启用或移除。
+- 界面随游戏语言自动显示简体中文或英文。
+- 配置文件保存在 `ModsSettings/UpscalerTuner/UpscalerTuner.coc`。
+
+— MeroT
+</LongDescription>
+  <Thumbnail Value="Properties/Thumbnail.png" />
+  <Tag Value="Code Mod" />
+  <ModVersion Value="2.4.17" />
+  <GameVersion Value="1.7.*" />
+  <ChangeLog Value="v2.4.17 [Beta] Fixed intermittent FSR frame generation with explicit UI at scaled resolutions. Added UI fallback, frame time P95/P99, skip counters and optional Follow cap pacing. Reduced FSR input texture memory. Output FPS is an estimate. Update the native FG bridge in Options and restart. / 修复缩放分辨率下独立 UI 导致 FSR 插帧隔帧停用的问题。新增 UI 回退、基础帧时间 P95/P99、跳帧计数及可选的「按限帧自动」模式，减少 FSR 输入纹理占用。输出帧率为估算值。使用插帧的玩家请在设置中更新插帧组件并重启。" />
+  <AccessLevel Value="Unlisted" />
+</Publish>
