@@ -42,6 +42,7 @@
 - Does not modify save files; safe to enable or remove at any time.
 - Interface supports English and Simplified Chinese, following the game language.
 - Settings are stored in `ModsSettings/UpscalerTuner/UpscalerTuner.coc`.
+- Source code (AGPL-3.0), architecture docs &amp; issue tracker: https://github.com/tearncolour/CS2-UpscalerTunner
 
 — MeroT
 
@@ -67,11 +68,13 @@
 - 不修改存档数据，可随时启用或移除。
 - 界面随游戏语言自动显示简体中文或英文。
 - 配置文件保存在 `ModsSettings/UpscalerTuner/UpscalerTuner.coc`。
+- 本 Mod 以 AGPL-3.0 协议开源，源码、架构文档与问题反馈请前往 GitHub：https://github.com/tearncolour/CS2-UpscalerTunner
 
 — MeroT
 </LongDescription>
   <Thumbnail Value="Properties/Thumbnail.png" />
   <Tag Value="Code Mod" />
+  <ExternalLink Type="github" Url="https://github.com/tearncolour/CS2-UpscalerTunner" />
   <ModVersion Value="2.4.17" />
   <GameVersion Value="1.7.*" />
   <ChangeLog Value="v2.4.17 [Beta] Fixed intermittent FSR frame generation with explicit UI at scaled resolutions. Added UI fallback, frame time P95/P99, skip counters and optional Follow cap pacing. Reduced FSR input texture memory. Output FPS is an estimate. Update the native FG bridge in Options and restart. / 修复缩放分辨率下独立 UI 导致 FSR 插帧隔帧停用的问题。新增 UI 回退、基础帧时间 P95/P99、跳帧计数及可选的「按限帧自动」模式，减少 FSR 输入纹理占用。输出帧率为估算值。使用插帧的玩家请在设置中更新插帧组件并重启。" />
