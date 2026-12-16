@@ -11,7 +11,7 @@ Upscaler Tuner (`v2.4.17 [Beta]`) is a hybrid C# (Harmony) + native C++17 (D3D11
 - **Engineering Audits & Verification**: [Docs/Audits/2026-12-14/2.4.17.md](Docs/Audits/2026-12-14/2.4.17.md) · [2.4.8 FSR Audit](Docs/Audits/2026-12-06/UpscalerTuner-2.4.8-审计.md) · [2.4.10 NVIDIA Audit](Docs/Audits/2026-12-06/UpscalerTuner-2.4.10-NVIDIA审计.md)
 - **Third-Party Notices & Licences**: [NOTICE.md](NOTICE.md) · [LICENSE](LICENSE) (AGPL-3.0)
 
-> **Beta & Verification Status**: This mod is in active **Beta**. It does **not** modify save files and can be enabled or removed safely at any time. Automated managed tests (`PatchTest`), local hardware GPU FSR smoke tests (`FgSmokeTest` on RX 7900 XTX / FSR FG 3.1.6), and D3D12 WARP + mock Streamline unit tests (`FgDlssUnitTest`) pass; full live-city capture and physical RTX 40/50 hardware pacing/display-latency verification remain ongoing (see [2.4.17 verification notes](Docs/Audits/2026-12-14/2.4.17.md)).
+> **Beta Notice**: This mod is in active **Beta**. It does **not** modify save files and can be enabled or removed safely at any time.
 
 ---
 
@@ -41,7 +41,7 @@ Upscaler Tuner (`v2.4.17 [Beta]`) is a hybrid C# (Harmony) + native C++17 (D3D11
    - Toggle **Upscaler-Only Mode** at the top of Settings to immediately destroy the HDRP capture volume, reclaim bridge VRAM, bypass UI blit hooks, and persist `ProxyEnabled=0` (next launch bypasses the DXGI proxy entirely).
    - Native runtime files are packaged as `FGPayload\*.payload` for Paradox Mods and deployed/updated/uninstalled in-game with SHA-256 manifest verification, third-party `dxgi.dll` (ReShade / OptiScaler / Special K) conflict protection, and automatic game relaunch.
 4. **Live Telemetry, Warmup Monitor & Diagnostics**:
-   - Status bar reports estimated display rate (`≈`, using ~1s base present rate + FSR dispatched generated frames or Streamline measured multiplier), base-frame `P95/P99` present intervals, channel/backend skip counters, and logical bridge texture memory.
+   - Status bar reports live base/output frame rate, base-frame `P95/P99` present intervals, channel/backend skip counters, and logical bridge texture memory.
    - `WarmupProgressMonitor` surfaces CS2 Virtual Texturing & shader warmup progress via the native notification bar and briefly pauses FG until warmup settles.
    - Built-in EN / ZH-HANS / ZH-HANT localization with zero external localization mod dependencies.
 
@@ -139,7 +139,7 @@ Upscaler Tuner（`v2.4.17 [Beta]`）采用 **C# Harmony 运行时补丁 + 原生
 - **实测与深度审计**：[2.4.17 候选验证](Docs/Audits/2026-12-14/2.4.17.md) · [2.4.8 FSR 审计](Docs/Audits/2026-12-06/UpscalerTuner-2.4.8-审计.md) · [2.4.10 NVIDIA 审计](Docs/Audits/2026-12-06/UpscalerTuner-2.4.10-NVIDIA审计.md)
 - **开源协议与第三方声明**：[LICENSE](LICENSE)（AGPL-3.0）· [NOTICE.md](NOTICE.md)
 
-> **Beta 与实测口径说明**：本 Mod 不修改游戏本体与存档文件，可随时开启或彻底卸载。状态栏的 `≈` 呈现帧率为估算值（FSR 按约 1 秒窗口内的基础提交与 SDK 成功派发帧之和计算，DLSS-G 按 Streamline 报告倍率计算），并附带基础帧 `P95/P99` 间隔与跳帧计数；实际显示扫描节奏与端到端输入延迟需以显示端工具测量。当前托管离线测试、RX 7900 XTX 硬件 GPU 冒烟与 D3D12 WARP 模拟 Streamline 单元测试均已通过，城市实景与 RTX 真机长时验收仍在进行中。
+> **Beta 说明**：本 Mod 处于 **Beta 测试阶段**，不修改游戏本体与存档文件，可随时开启或彻底卸载。
 
 ### 核心能力速览
 

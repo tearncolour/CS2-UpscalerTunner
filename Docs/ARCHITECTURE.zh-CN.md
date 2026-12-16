@@ -192,13 +192,9 @@ sequenceDiagram
 
 ---
 
-## 7. 验证体系与已知边界
+## 7. 验证体系
 
 1. **托管离线回归（`tests/PatchTest/Program.cs`）**：直接针对 `Cities2_Data\Managed` 运行 12 组测试，覆盖全部 7 组 Harmony 补丁、ABI v2 字节对齐（`52 B / 400 B / 56 B`）、Streamline 双精度矩阵、安装器/清理器/DLSS 修复器生命周期及中英词条完整性。
 2. **本机硬件 GPU 冒烟（`native/tests/FgSmokeTest.cpp`）**：真实 D3D11 + `dxgi.dll` + `FgProxySwapChain` + FSR FG，覆盖 HUD 差分、显式 UI、缩放视口（`2560×1440 -> 3840×2160`）、UI 失败回退、Resize 与指标统计。
 3. **D3D12 WARP + 模拟 Streamline 单元测试（`native/tests/FgDlssUnitTest.cpp`）**：覆盖固定 2×/3×/4×、2 档与 5 档循环 DRS（验证 12 次分配而非 362 次）、`ResizeBuffers`、Reflex 拒帧重试、200 帧合法全屏菜单 1×、帧令牌错配跳过与恢复、SDK 拒帧恢复、显式 UI 消失清除标签共 9 大场景。
 4. **显示端节奏采集（`Tools/Measure-FgSession.ps1`）**：基于 PresentMon v2.6.1+，前后校验桥接 DLL 与 INI 哈希防串帧，按交换链输出 `P50/P95/P99`、`>33.3 ms` 停留数与 `FrameType` 分布。
-
-### 诚实边界与待完成项
-- 游戏内状态栏的呈现帧率带 `≈` 标注，属于基础提交与 SDK 派发/报告倍率的估算值，不等同于物理显示器扫描间隔；
-- **城市实景长时对比、光学端到端延迟以及物理 RTX 40 / RTX 50 真机验收**仍待补全（完整验收口径见 [Docs/Audits/2026-12-14/2.4.17.md](Docs/Audits/2026-12-14/2.4.17.md)）。

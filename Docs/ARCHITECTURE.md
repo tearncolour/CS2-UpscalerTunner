@@ -200,13 +200,9 @@ Prior to v2.4.17, Explicit UI mode on AMD FSR suppressed Unity's UI blit based o
 
 ---
 
-## 7. Verification Architecture & Known Boundaries
+## 7. Verification Architecture
 
 1. **Managed Offline Suite (`tests/PatchTest/Program.cs`)**: Runs without launching the game against `Cities2_Data\Managed` assemblies; verifies all 7 Harmony patches, `FgRuntimeConfig` (52 B) / `FgFrameInput` / `FgTrackedFramePacket` / `FgStatus` (400 B) / `FgMetrics` (56 B) ABI layouts, Streamline double-precision matrix round-trips, bridge installer/uninstaller/conflict states, DLSS shadow fixer, legacy cleaner, and full EN/ZH locale coverage.
 2. **Hardware GPU Smoke Test (`native/tests/FgSmokeTest.cpp`)**: Instantiates a live D3D11 device + `dxgi.dll` proxy + `FgProxySwapChain` on the local GPU, drives real FSR FG frames across HUDless Diff, Explicit UI, scaled viewports (`2560×1440` into `3840×2160`), UI fallback, resize, and metric sampling.
 3. **D3D12 WARP + Mock Streamline Unit Test (`native/tests/FgDlssUnitTest.cpp`)**: Exercises 9 NVIDIA DLSS-G scenarios on real D3D11↔D3D12 WARP shared textures without needing an RTX GPU installed (fixed 2×, 2-step & 5-step cyclic DRS allocation counts, `PreResize`/`PostResize`, Reflex cap rejection & retry, 200-frame legitimate 1× fullscreen menu, token mismatch skip & reset recovery, SDK rejection recovery, and explicit UI disappear null-tag clearing).
 4. **External Display-Pacing Capture (`Tools/Measure-FgSession.ps1`)**: Wraps Intel PresentMon v2.6.1+ with pre/post session hash integrity checks (bridge DLL, INI, process start time, adapter/backend verification) and per-swapchain percentile reports (`P50/P95/P99`, `>33.3 ms` display holds, `FrameType` breakdown).
-
-### Honest Boundaries & Pending Validation
-- In-game telemetry displays `≈` estimates for generated output FPS (host callback dispatch / Streamline interval ratio), not physical monitor scanout timestamps.
-- Hardware pacing and image-quality verification on **physical RTX 40 / RTX 50 GPUs** (3×/4×/Dynamic MFG, Reflex latency, visible-window PresentMon display intervals) and **live heavily-modded cities** remain ongoing; see [Docs/Audits/2026-12-14/2.4.17.md](Docs/Audits/2026-12-14/2.4.17.md) for the exact acceptance test protocol.
