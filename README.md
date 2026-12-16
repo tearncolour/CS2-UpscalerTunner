@@ -7,6 +7,7 @@
 Upscaler Tuner (`v2.4.17 [Beta]`) is a hybrid C# (Harmony) + native C++17 (D3D11-on-D3D12 DXGI bridge) code mod for *Cities: Skylines II* (`Unity 2022.3.71f1`, HDRP, Direct3D 11). It repairs systemic Unity HDRP and TND Upscaling Framework integration bugs across **NVIDIA DLSS 4.5**, **AMD FSR 4 / FSR 3.1**, and **Intel XeSS**, and optionally bridges Unity's D3D11 HDRP buffers into an isolated D3D12 Frame Generation pipeline backed by **AMD FidelityFX SDK v2.4.0** (`FSR FG 3.1.6` / `4.0.2`) or **NVIDIA Streamline SDK v2.14.16** (`DLSS-G 2×–4×` / RTX 50 Dynamic VRR MFG + `Reflex`).
 
 - **Paradox Mods**: https://mods.paradoxplaza.com/mods/170832/Windows (`v2.4.17 [Beta]`, Game `1.7.*`)
+- **Paradox Forum Thread**: https://forum.paradoxplaza.com/forum/threads/release-upscaler-tuner-beta-dlss-4-5-fsr-4-hdrp-fixes-optional-fsr-dlss-frame-generation.1955598/
 - **Architecture & Deep Dive**: [Docs/ARCHITECTURE.md](Docs/ARCHITECTURE.md) ([中文架构介绍](Docs/ARCHITECTURE.zh-CN.md))
 - **Engineering Audits & Verification**: [Docs/Audits/2026-12-14/2.4.17.md](Docs/Audits/2026-12-14/2.4.17.md) · [2.4.8 FSR Audit](Docs/Audits/2026-12-06/UpscalerTuner-2.4.8-审计.md) · [2.4.10 NVIDIA Audit](Docs/Audits/2026-12-06/UpscalerTuner-2.4.10-NVIDIA审计.md)
 - **Third-Party Notices & Licences**: [NOTICE.md](NOTICE.md) · [LICENSE](LICENSE) (AGPL-3.0)
@@ -135,6 +136,7 @@ For live display-pacing measurement with Intel PresentMon v2.6.1+:
 Upscaler Tuner（`v2.4.17 [Beta]`）采用 **C# Harmony 运行时补丁 + 原生 C++17 D3D11-on-D3D12 DXGI 代理桥接**双层架构：既可零原生挂钩独立修复 Unity 2022.3 HDRP 与 TND Upscaling 框架在 **NVIDIA DLSS 4.5 / AMD FSR 4 & FSR 3.1 / Intel XeSS** 下的核心画质与稳定性缺陷，也支持可选部署官方 **AMD FidelityFX SDK v2.4.0**（`FSR FG 3.1.6` 全显卡 / `FSR FG 4.0.2` RDNA 4）与 **NVIDIA Streamline SDK v2.14.16**（`DLSS-G 2×/3×/4×`、RTX 50 动态 VRR 多帧生成与 `Reflex`）真插帧引擎。
 
 - **Paradox Mods**：https://mods.paradoxplaza.com/mods/170832/Windows（`ModId 170832`）
+- **Paradox 官方论坛帖**：https://forum.paradoxplaza.com/forum/threads/release-upscaler-tuner-beta-dlss-4-5-fsr-4-hdrp-fixes-optional-fsr-dlss-frame-generation.1955598/
 - **完整架构解析**：[Docs/ARCHITECTURE.zh-CN.md](Docs/ARCHITECTURE.zh-CN.md) · [English](Docs/ARCHITECTURE.md)
 - **实测与深度审计**：[2.4.17 候选验证](Docs/Audits/2026-12-14/2.4.17.md) · [2.4.8 FSR 审计](Docs/Audits/2026-12-06/UpscalerTuner-2.4.8-审计.md) · [2.4.10 NVIDIA 审计](Docs/Audits/2026-12-06/UpscalerTuner-2.4.10-NVIDIA审计.md)
 - **开源协议与第三方声明**：[LICENSE](LICENSE)（AGPL-3.0）· [NOTICE.md](NOTICE.md)

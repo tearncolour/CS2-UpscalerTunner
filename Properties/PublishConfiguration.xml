@@ -74,6 +74,7 @@
 </LongDescription>
   <Thumbnail Value="Properties/Thumbnail.png" />
   <Tag Value="Code Mod" />
+  <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/release-upscaler-tuner-beta-dlss-4-5-fsr-4-hdrp-fixes-optional-fsr-dlss-frame-generation.1955598/" />
   <ExternalLink Type="github" Url="https://github.com/tearncolour/CS2-UpscalerTunner" />
   <ModVersion Value="2.4.17" />
   <GameVersion Value="1.7.*" />
